@@ -6,6 +6,8 @@
         unstage = reset HEAD --
         last = log -1 HEAD
 	newbranch = "!f() { git checkout -b michaelmwu/$1; }; f"
+	nb = "!f() { git checkout -b michaelmwu/$1; }; f"
+	rebase-origin = !git fetch origin && git rebase origin/main
 [user]
         name = Michael Wu
         email = michaelmwu@gmail.com
@@ -19,6 +21,8 @@
         cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
         trustExitCode = true
 [help]
-	autocorrect = 15
+	autocorrect = 100
 [push]
 	autoSetupRemote = true
+[init]
+	defaultBranch = main

@@ -1,6 +1,3 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
 # Path to your oh-my-zsh installation.
 export ZSH="/Users/michaelwu/.oh-my-zsh"
 
@@ -78,6 +75,9 @@ setopt inc_append_history
 # Reloads the history whenever you use it
 setopt share_history
 
+# Set up fzf key bindings and fuzzy completion for history
+source <(fzf --zsh)
+
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
@@ -117,3 +117,34 @@ alias config='/usr/bin/git --git-dir=/Users/michaelwu/.cfg/ --work-tree=/Users/m
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+
+if command -v direnv; then
+  eval "$(direnv hook zsh)"
+fi
+
+# Created by `pipx` on 2025-07-24 11:26:01
+export PATH="$PATH:$HOME/.local/bin"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/michaelwu/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+
+
+# pnpm
+export PNPM_HOME="/Users/michaelwu/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+export PATH="$HOME/.npm-global/bin:$PATH"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+
+
+# bun completions
+[ -s "/Users/michaelwu/.bun/_bun" ] && source "/Users/michaelwu/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
